@@ -10,6 +10,7 @@ local parsers = {
   'luadoc',
   'markdown',
   'markdown_inline',
+  'odin',
   'query',
   'vim',
   'vimdoc',
