@@ -177,19 +177,18 @@ return {
         keys = {
           { '<leader>ch', '<cmd>ClangdSwitchSourceHeader<cr>', desc = 'Switch Source/Header (C/C++)' },
         },
-        root_dir = function(fname)
-          return require('lspconfig.util').root_pattern(
-            'Makefile',
-            'configure.ac',
-            'configure.in',
-            'config.h.in',
-            'meson.build',
-            'meson_options.txt',
-            'build.ninja'
-          )(fname) or require('lspconfig.util').root_pattern('compile_commands.json', 'compile_flags.txt')(fname) or require('lspconfig.util').find_git_ancestor(
-            fname
-          )
-        end,
+        root_markers = {
+          'Makefile',
+          'configure.ac',
+          'configure.in',
+          'config.h.in',
+          'meson.build',
+          'meson_options.txt',
+          'build.ninja',
+          'compile_commands.json',
+          'compile_flags.txt',
+          '.git',
+        },
         capabilities = {
           offsetEncoding = { 'utf-16' },
         },
@@ -245,8 +244,7 @@ return {
       },
     }
 
-    local lspconfig = require 'lspconfig'
-    lspconfig.sourcekit.setup {
+    vim.lsp.config('sourcekit', {
       capabilities = {
         workspace = {
           didChangeWatchedFiles = {
@@ -254,7 +252,8 @@ return {
           },
         },
       },
-    }
+    })
+    vim.lsp.enable('sourcekit')
 
     -- Ensure the servers and tools above are installed
     --
@@ -283,7 +282,8 @@ return {
           -- by the server configuration above. Useful when disabling
           -- certain features of an LSP (for example, turning off formatting for ts_ls)
           server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-          require('lspconfig')[server_name].setup(server)
+          vim.lsp.config(server_name, server)
+          vim.lsp.enable(server_name)
         end,
       },
     }
