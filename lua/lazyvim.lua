@@ -18,12 +18,8 @@ require('lazy').setup {
 
 -- load theme
 local theme_file = vim.fn.stdpath 'config' .. '/theme.txt'
-if vim.fn.filereadable(theme_file) == 1 then
-  local theme = vim.fn.readfile(theme_file)[1]
-  if theme then
-    vim.cmd('colorscheme ' .. theme)
-  end
-end
+local theme = vim.fn.filereadable(theme_file) == 1 and vim.fn.readfile(theme_file)[1] or nil
+vim.cmd.colorscheme(theme and theme ~= '' and theme or 'omarchy')
 
 -- force transparency
 -- vim.cmd [[
